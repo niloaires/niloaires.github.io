@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nilo Aires Jr.: engenheiro backend e DevOps em São Luís, MA</title>
-<meta name="description" content="APIs Django e FastAPI, filas RabbitMQ, emissão de nota fiscal e clusters Kubernetes em produção, do modelo de dados ao deploy.">
+<meta name="description" content="Backend Python e DevOps na AWS ou em servidor próprio: APIs, filas, nota fiscal e Kubernetes em produção, do modelo de dados ao alerta.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nilo Aires Jr.: engenheiro backend e DevOps">
-<meta property="og:description" content="APIs, filas, nota fiscal e Kubernetes em produção.">
+<meta property="og:description" content="Backend Python e DevOps na AWS ou em servidor próprio.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="assets/ui/notify/fragment.css">
 <link rel="stylesheet" href="assets/ui/toggles/fragment.css">
 <link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
@@ -98,6 +99,8 @@
   @media (max-width: 639px) { #sistemas .panel { --p-h: 260px; } #sistemas .wrap > .grid { display: none; } }
   @media (min-width: 1024px) and (max-width: 1279px) { #ia .frame--split { aspect-ratio: auto; min-height: 480px; } }
   @media (min-width: 1280px) { #ia .frame--split { aspect-ratio: auto; min-height: 620px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #devops .frame--split { aspect-ratio: auto; min-height: 480px; } }
+  @media (min-width: 1280px) { #devops .frame--split { aspect-ratio: auto; min-height: 620px; } }
   @media (max-width: 639px) { .hero--triptych h1 { font-size: 34px; } }
 
   /* the stack wall: real icons over their names, on the wrap's lines */
@@ -138,13 +141,14 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Infraestrutura</p>
-              <a href="#deploys">Deploys<span>Do commit ao cluster</span></a>
-              <a href="#sistemas">Observabilidade<span>Métricas, logs e traces</span></a>
+              <a href="#devops">Self-hosted e AWS<span>Cluster, rede e backup</span></a>
+              <a href="#deploys">CI/CD<span>Imagem promovida, nunca refeita</span></a>
+              <a href="#devops">Observabilidade<span>Métricas, logs e traces</span></a>
             </div>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#deploys">Deploys</a></div>
+      <div class="nav__item"><a class="nav__link" href="#devops">DevOps</a></div>
       <div class="nav__item"><a class="nav__link" href="#ia">IA</a></div>
       <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
       <div class="nav__item"><a class="nav__link" href="#metodo">Método</a></div>
@@ -164,7 +168,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="span-3">
         <h1 id="hero-h">Engenheiro backend e DevOps</h1>
-        <p class="hero__lead">APIs em Django e FastAPI, filas RabbitMQ e Kubernetes que emitem nota fiscal e cobram em produção. São Luís, MA; no GitHub desde 2017.</p>
+        <p class="hero__lead">Construo o backend e opero a infraestrutura onde ele roda, na AWS ou em servidor próprio com Kubernetes. São Luís, MA; no GitHub desde 2017.</p>
       </div>
       <div class="ly-collage span-6 start-4" role="img" aria-label="Trechos do trabalho: código Python que emite uma NFS-e, testes passando, pods no Kubernetes, um pipeline de deploy e filas do RabbitMQ">
         <div class="ly-collage__set is-on">
@@ -235,11 +239,31 @@
     </div></div>
   </section>
 
+  <section class="section" id="devops" aria-labelledby="devops-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <h2 id="devops-h">DevOps na AWS e em servidor próprio</h2>
+          <p class="t-lead">Monto e opero a infraestrutura inteira: cluster, rede, CI/CD, segredos, backup e observabilidade. Quando a produção cai, acho a causa, mesmo que esteja no firewall.</p>
+          <ul class="stack-3 plain-list">
+            <li>Cluster k3s self-hosted com Traefik e limites por serviço</li>
+            <li>Workloads na AWS quando o projeto pede escala gerenciada</li>
+            <li>OpenTelemetry, Prometheus, Loki, Tempo e Grafana</li>
+            <li>Varredura de vulnerabilidades com Trivy em imagens e dependências</li>
+          </ul>
+        </div>
+        <div class="frame frame--split frame--lit span-6 start-7">
+          <div class="dg" data-diagram='{"layout":"ring","alt":"O cluster k3s no centro, cercado por AWS, Docker, Traefik, Trivy, Prometheus e Grafana.","center":{"label":"Cluster k3s","icon":"kubernetes"},"ring":[{"label":"AWS","icon":"aws"},{"label":"Docker","icon":"docker"},{"label":"Traefik","icon":"traefik-proxy"},{"label":"Trivy","icon":"trivy"},{"label":"Prometheus","icon":"prometheus"},{"label":"Grafana","icon":"grafana"}]}'></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="deploys" aria-labelledby="deploys-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <h2 class="span-5" id="deploys-h">Deploys do commit ao cluster</h2>
-        <p class="span-6 start-7">Cada push passa por ruff e pytest, a imagem é buildada uma vez em homologação e promovida para produção, e o k3s faz o rollout. <a class="link" href="https://github.com/niloaires">Ver o GitHub</a></p>
+        <h2 class="span-5" id="deploys-h">CI/CD do commit ao cluster</h2>
+        <p class="span-6 start-7">Cada push passa por ruff, pytest e Trivy, que barra vulnerabilidade crítica. A imagem é construída uma vez em homologação e promovida para produção, e o deploy aborta se ela não descende da main. <a class="link" href="https://github.com/niloaires">Ver o GitHub</a></p>
       </div>
       <div class="ui app fill" role="img" aria-label="Uma janela de pipelines: a lista de deploys por serviço ao lado da execução aberta, com lint, testes, build e rollout" data-ui-pause-host>
         <div class="app__pane app__pane--list">
@@ -291,7 +315,7 @@
               <div class="ui-term__track" data-term-track>
                 <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">deploy/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>make promote ENV=prod</span></div>
                 <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>5 de 5 etapas</span></div>
-                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">ruff check . &amp;&amp; ruff format --check</span><span class="ui-term__n">0 erros</span><span class="ui-term__t">2.1s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">ruff check . &amp;&amp; trivy image api:hml</span><span class="ui-term__n">0 críticas</span><span class="ui-term__t">9.4s</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">pytest -p no:xdist</span><span class="ui-term__n">144 testes</span><span class="ui-term__t">15.3s</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">lineage: hml-3f1a9c2 ⊂ main</span><span class="ui-term__n">ancestral</span><span class="ui-term__t">0.4s</span></div>
                 <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">docker tag hml-3f1a9c2 prod-3f1a9c2</span><span class="ui-term__n">promovida</span><span class="ui-term__t">3.8s</span></div>
@@ -312,9 +336,9 @@
   <section class="section statement" id="producao" data-moment="liquid-type" aria-labelledby="producao-h">
     <div class="wrap">
       <h2 class="mo-lt__type" id="producao-h">Código que roda em produção</h2>
-      <p class="t-lead measure">Trabalho do modelo de dados ao manifest do Kubernetes: escrevo a regra de negócio, o teste, a migração, o pipeline e o painel que avisa quando algo quebra.</p>
+      <p class="t-lead measure">Do modelo de dados ao manifest do Kubernetes, entrego o pacote inteiro: a regra de negócio, o teste, a migração, o pipeline e o alerta que dispara antes do cliente reclamar.</p>
       <dl class="facts-row">
-        <div><dt>Foco</dt><dd>Backend, infra e IA</dd></div>
+        <div><dt>Foco</dt><dd>Backend, DevOps, IA e geoprocessamento</dd></div>
         <div><dt>Linguagens</dt><dd>Python, Go e TypeScript</dd></div>
         <div><dt>Base</dt><dd>São Luís, MA</dd></div>
         <div><dt>Formação</dt><dd>ADS e Administração</dd></div>
@@ -331,7 +355,7 @@
         <div class="grid">
           <article class="card card--row card--open span-6 m-nolift">
             <h3>Emite NF-e e NFS-e por API</h3>
-            <p>Payload fiscal, consulta de status e cancelamento pela FocusNFE, com IBS e CBS da Reforma Tributária.</p>
+            <p>Payload, status e cancelamento pela FocusNFE, já com o IBS e a CBS da Reforma Tributária.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px" data-ui-loop>
                 <div class="ui ui-notify" data-ui="notify">
@@ -345,8 +369,8 @@
             </div>
           </article>
           <article class="card card--row card--open span-6 m-nolift">
-            <h3>Trata webhooks em filas</h3>
-            <p>Cobranças e retornos fiscais entram no RabbitMQ; workers FastAPI processam cada evento com retry e idempotência.</p>
+            <h3>Processa webhooks em fila</h3>
+            <p>Cobranças e retornos fiscais entram no RabbitMQ, e workers FastAPI tratam cada evento com retry, sem cobrar duas vezes.</p>
             <div class="panel"><div class="dg" data-diagram='{"layout":"lanes","alt":"Um webhook entra no RabbitMQ e é processado em paralelo pelos workers fiscal, de cobrança e de notificação.","curve":"curve","input":{"label":"Evento","icon":"ui:webhook"},"core":{"label":"RabbitMQ","icon":"rabbitmq"},"lanes":[{"label":"Fiscal","icon":"ui:file-text","done":true},{"label":"Cobrança","icon":"ui:credit-card","done":true},{"label":"Notificação","icon":"ui:bell","done":true}]}'></div></div>
           </article>
         </div>
@@ -354,7 +378,7 @@
       <div class="grid">
         <article class="card card--row card--open span-6 m-nolift">
           <h3>Separa dados por empresa</h3>
-          <p>Multi-tenant com RBAC por empresa e por plano, e auditoria com aviso ao gestor em toda ação sensível.</p>
+          <p>Multi-tenant com RBAC por empresa e por plano. Toda ação sensível fica auditada e avisa o gestor.</p>
           <div class="panel">
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
               <div class="ui ui-panel ui-toggles" data-ui="toggles">
@@ -375,9 +399,27 @@
           </div>
         </article>
         <article class="card card--row card--open span-6 m-nolift">
-          <h3>Mede o que está no ar</h3>
-          <p>Métricas, logs e traces pelo OpenTelemetry em Prometheus, Loki e Tempo, com alertas no Grafana.</p>
-          <div class="panel"><div class="dg" data-diagram='{"layout":"fanin","alt":"Métricas do Prometheus, traces do OpenTelemetry, logs dos containers Docker e eventos do Kubernetes chegam ao Grafana e geram alertas.","sources":[{"label":"Prometheus","icon":"prometheus","sub":"Métricas"},{"label":"OpenTelemetry","icon":"opentelemetry","sub":"Traces"},{"label":"Docker","icon":"docker","sub":"Logs"},{"label":"Kubernetes","icon":"kubernetes","sub":"Eventos"}],"target":{"label":"Grafana","icon":"grafana"},"then":{"label":"Alertas","icon":"ui:bell-ring","meta":"2 abertos"}}'></div></div>
+          <h3>Migra sistemas legados</h3>
+          <p>Réplica contínua de bases Firebird para PostgreSQL e migração de clientes e estoque sem parar a operação.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head">
+                  <div class="ui-title">Migração do legado</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>4 de 5</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Réplica Firebird para PostgreSQL</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Importar 1.384 clientes</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Importar 9.802 itens de estoque</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Conferir duplicados com o cliente</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Desligar o sistema antigo</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
         </article>
       </div>
     </div>
@@ -388,7 +430,7 @@
       <div class="grid grid--top fill">
         <div class="span-5 stack-5">
           <h2 id="ia-h">IA em produção, como FDE</h2>
-          <p class="t-lead">Atuo como Forward Deployed Engineer: entro na operação do cliente, acho o processo que a IA resolve e entrego em produção, ligado aos sistemas que já existem.</p>
+          <p class="t-lead">Como Forward Deployed Engineer, entro na operação do cliente, acho o processo que a IA resolve e coloco em produção, ligado aos sistemas que já existem.</p>
           <ul class="stack-3 plain-list">
             <li>Assistente no WhatsApp que consulta o ERP por MCP</li>
             <li>RAG em FastAPI com pgvector e Ollama</li>
@@ -423,7 +465,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="stack-h">Stack de todo dia</h2>
-        <p>Python no centro, Go nos workers de mensagem e TypeScript quando o projeto pede tela.</p>
+        <p>Python no centro, inclusive para geoprocessamento, Go nos workers de mensagem, TypeScript quando o projeto pede tela, e Linux, Kubernetes e AWS por baixo de tudo.</p>
       </div>
       <ul class="stack-wall">
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/python.svg" alt="Python" width="40" height="40"></span><span class="t-label" aria-hidden="true">Python</span></li>
@@ -433,9 +475,13 @@
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="PostgreSQL" width="39" height="40"></span><span class="t-label" aria-hidden="true">PostgreSQL</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/redis.svg" alt="Redis" width="40" height="34"></span><span class="t-label" aria-hidden="true">Redis</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/rabbitmq.svg" alt="RabbitMQ" width="40" height="40"></span><span class="t-label" aria-hidden="true">RabbitMQ</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/linux-tux.svg" alt="Linux" width="34" height="40"></span><span class="t-label" aria-hidden="true">Linux</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/aws.svg" alt="AWS" width="40" height="24"></span><span class="t-label" aria-hidden="true">AWS</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/docker.svg" alt="Docker" width="40" height="29"></span><span class="t-label" aria-hidden="true">Docker</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/kubernetes.svg" alt="Kubernetes" width="40" height="39"></span><span class="t-label" aria-hidden="true">Kubernetes</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/traefik-proxy.svg" alt="Traefik" width="40" height="36"></span><span class="t-label" aria-hidden="true">Traefik</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/nginx.svg" alt="Nginx" width="35" height="40"></span><span class="t-label" aria-hidden="true">Nginx</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/trivy.svg" alt="Trivy" width="35" height="40"></span><span class="t-label" aria-hidden="true">Trivy</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/github-actions.svg" alt="GitHub Actions" width="40" height="40"></span><span class="t-label" aria-hidden="true">GitHub Actions</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/prometheus.svg" alt="Prometheus" width="40" height="40"></span><span class="t-label" aria-hidden="true">Prometheus</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/grafana.svg" alt="Grafana" width="37" height="40"></span><span class="t-label" aria-hidden="true">Grafana</span></li>
@@ -453,14 +499,15 @@
       <div class="grid grid--top">
         <div class="span-5 stack-5">
           <h2 id="metodo-h">Método de trabalho</h2>
-          <p>As perguntas que um time costuma fazer antes de abrir o primeiro pull request comigo.</p>
+          <p>O que um time costuma perguntar antes do primeiro pull request comigo.</p>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>Como você testa?</h3><p>TDD com pytest, sempre em série, e contagem de queries por teste para pegar N+1 antes do deploy.</p></div>
-          <div class="faq__item"><h3>Qual lint você usa?</h3><p>Ruff para check e format, no editor e no CI.</p></div>
-          <div class="faq__item"><h3>Como a mudança chega à produção?</h3><p>Pull request para homologação; a mesma imagem é promovida para produção, e um hotfix volta por back-merge automático.</p></div>
-          <div class="faq__item"><h3>E as migrações de banco?</h3><p>Uma por mudança de schema, revisada à mão, com backfill separado da migração.</p></div>
-          <div class="faq__item"><h3>Você faz frontend?</h3><p>Faço telas em Next.js e React quando a entrega pede; meu centro é o backend e a infraestrutura.</p></div>
+          <div class="faq__item"><h3>Como você testa?</h3><p>TDD com pytest em série, ruff no CI e contagem de queries por teste: um N+1 quebra o build.</p></div>
+          <div class="faq__item"><h3>Como a mudança chega à produção?</h3><p>Pull request para homologação, e a mesma imagem testada é promovida para produção. Hotfix volta por back-merge automático.</p></div>
+          <div class="faq__item"><h3>Trabalha com dado geográfico?</h3><p>Sim: geoprocessamento em Python, da coordenada bruta à consulta espacial que a API responde.</p></div>
+          <div class="faq__item"><h3>E a segurança da imagem?</h3><p>Trivy no pipeline: imagem e dependências com vulnerabilidade crítica não sobem.</p></div>
+          <div class="faq__item"><h3>Onde a infraestrutura roda?</h3><p>Na AWS ou em servidor próprio com k3s, pesando custo e controle de cada projeto.</p></div>
+          <div class="faq__item"><h3>Você faz frontend?</h3><p>Faço telas em Next.js e React quando a entrega pede. Meu centro é o backend e a infraestrutura.</p></div>
         </div>
       </div>
     </div>
@@ -471,8 +518,8 @@
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
-        <h2 id="close-h">Projetos de backend e DevOps por e-mail</h2>
-        <p>Mande o contexto por e-mail: o sistema, a stack e o que precisa sair.</p>
+        <h2 id="close-h">Projetos de backend, DevOps e IA</h2>
+        <p>Mande o contexto: o sistema, a stack e o que precisa ir para produção. Atendo por e-mail ou WhatsApp.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="mailto:nilo.aires@gmail.com">Enviar um e-mail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
@@ -482,12 +529,13 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Nilo Aires Jr.</a>
           <p class="footer__lede">Engenheiro backend e DevOps em São Luís, MA.</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Trabalho</h3><ul><li><a href="#deploys">Deploys</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#ia">IA como FDE</a></li></ul></div>
-        <div class="span-3 start-10 footer__col"><h3>Perfil</h3><ul><li><a href="#stack">Stack</a></li><li><a href="#metodo">Método</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Trabalho</h3><ul><li><a href="#devops">DevOps</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#ia">IA como FDE</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Perfil</h3><ul><li><a href="#deploys">CI/CD</a></li><li><a href="#stack">Stack</a></li><li><a href="#metodo">Método</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Contato</h3><ul><li><a href="mailto:nilo.aires@gmail.com">E-mail</a></li><li><a href="https://wa.me/5598981059800">WhatsApp</a></li><li><a href="https://github.com/niloaires">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Nilo Aires Jr.</span>
-        <div class="socials"><a href="https://github.com/niloaires" aria-label="GitHub de Nilo Aires Jr."><img loading="lazy" class="ic ic-ink" src="assets/icons/github.svg" alt="" width="20" height="20"></a></div>
+        <div class="socials"><a href="https://github.com/niloaires" aria-label="GitHub de Nilo Aires Jr."><img loading="lazy" class="ic ic-ink" src="assets/icons/github.svg" alt="" width="20" height="20"></a><a href="https://wa.me/5598981059800" aria-label="WhatsApp de Nilo Aires Jr."><img loading="lazy" class="ic" src="assets/icons/whatsapp.svg" alt="" width="20" height="20"></a></div>
         <span>Nomes e logos de produtos são marcas de seus donos</span>
       </div>
     </div>
