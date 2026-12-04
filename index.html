@@ -341,7 +341,7 @@
         <div><dt>Foco</dt><dd>Backend, DevOps, IA e geoprocessamento</dd></div>
         <div><dt>Linguagens</dt><dd>Python, Go e TypeScript</dd></div>
         <div><dt>Base</dt><dd>São Luís, MA</dd></div>
-        <div><dt>Formação</dt><dd>ADS e Administração</dd></div>
+        <div><dt>Formação</dt><dd>Engenharia de Software</dd></div>
       </dl>
     </div>
   </section>
@@ -465,7 +465,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="stack-h">Stack de todo dia</h2>
-        <p>Python no centro, inclusive para geoprocessamento, Go nos workers de mensagem, TypeScript quando o projeto pede tela, e Linux, Kubernetes e AWS por baixo de tudo.</p>
+        <p>Python no centro, com GeoPandas, Shapely e PostGIS no geoprocessamento, Go nos workers de mensagem, TypeScript quando o projeto pede tela, e Linux, Kubernetes e AWS por baixo de tudo.</p>
       </div>
       <ul class="stack-wall">
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/python.svg" alt="Python" width="40" height="40"></span><span class="t-label" aria-hidden="true">Python</span></li>
@@ -473,6 +473,7 @@
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/fastapi.svg" alt="FastAPI" width="40" height="40"></span><span class="t-label" aria-hidden="true">FastAPI</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/go.svg" alt="Go" width="40" height="15"></span><span class="t-label" aria-hidden="true">Go</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="PostgreSQL" width="39" height="40"></span><span class="t-label" aria-hidden="true">PostgreSQL</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/geopandas.svg" alt="GeoPandas" width="40" height="40"></span><span class="t-label" aria-hidden="true">GeoPandas</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/redis.svg" alt="Redis" width="40" height="34"></span><span class="t-label" aria-hidden="true">Redis</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/rabbitmq.svg" alt="RabbitMQ" width="40" height="40"></span><span class="t-label" aria-hidden="true">RabbitMQ</span></li>
           <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/linux-tux.svg" alt="Linux" width="34" height="40"></span><span class="t-label" aria-hidden="true">Linux</span></li>
@@ -504,7 +505,7 @@
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Como você testa?</h3><p>TDD com pytest em série, ruff no CI e contagem de queries por teste: um N+1 quebra o build.</p></div>
           <div class="faq__item"><h3>Como a mudança chega à produção?</h3><p>Pull request para homologação, e a mesma imagem testada é promovida para produção. Hotfix volta por back-merge automático.</p></div>
-          <div class="faq__item"><h3>Trabalha com dado geográfico?</h3><p>Sim: geoprocessamento em Python, da coordenada bruta à consulta espacial que a API responde.</p></div>
+          <div class="faq__item"><h3>Trabalha com dado geográfico?</h3><p>Sim: GeoPandas e Shapely no tratamento, PostGIS na consulta espacial que a API responde.</p></div>
           <div class="faq__item"><h3>E a segurança da imagem?</h3><p>Trivy no pipeline: imagem e dependências com vulnerabilidade crítica não sobem.</p></div>
           <div class="faq__item"><h3>Onde a infraestrutura roda?</h3><p>Na AWS ou em servidor próprio com k3s, pesando custo e controle de cada projeto.</p></div>
           <div class="faq__item"><h3>Você faz frontend?</h3><p>Faço telas em Next.js e React quando a entrega pede. Meu centro é o backend e a infraestrutura.</p></div>
