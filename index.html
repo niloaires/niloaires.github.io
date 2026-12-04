@@ -1,22 +1,506 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="arrow" data-motion>
 <head>
-    <meta charset="UTF-8" />
-    <title>Nilo Aires Jr. | Software Engineer</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nilo Aires Jr.: engenheiro backend e DevOps em São Luís, MA</title>
+<meta name="description" content="APIs Django e FastAPI, filas RabbitMQ, emissão de nota fiscal e clusters Kubernetes em produção, do modelo de dados ao deploy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nilo Aires Jr.: engenheiro backend e DevOps">
+<meta property="og:description" content="APIs, filas, nota fiscal e Kubernetes em produção.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<link rel="canonical" href="https://niloaires.github.io/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<style>
+  /* the hero collage: pieces in % of the collage, text in container units, so a phone shows the same picture smaller */
+  .ly-collage { container-type: inline-size; }
+  .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 22px 48px -22px rgb(0 0 0 / .4); }
+  .ly-collage .ly-piece.pc { background: #fbfaf7; color: #26251e; padding: 3.2cqw 3.6cqw; display: grid; align-content: start; gap: 1.6cqw; font: 400 max(13px, 2cqw)/1.4 var(--font-text); }
+  .pc .lbl { color: #6a685f; font: 500 max(13px, 1.8cqw)/1.2 var(--font-text); display: flex; justify-content: space-between; gap: 2cqw; }
+  .ly-collage .ly-piece.pc-dark { background: #1d1c17; color: #e9e7df; }
+  .pc-dark .lbl { color: #a4a296; }
+  .pc pre { margin: 0; font: 400 max(13px, 1.9cqw)/1.55 var(--font-mono); white-space: pre; overflow: hidden; }
+  .pc .k { color: #7fa6ff; } .pc .s { color: #a8d59b; } .pc .c { color: #8d8b80; } .pc .f { color: #f0c674; }
+  .pc-light .k { color: #2456d6; } .pc-light .s { color: #2f7a3f; } .pc-light .f { color: #8a5a00; }
+  .pc .ln { display: flex; justify-content: space-between; gap: 2cqw; padding-top: 1.2cqw; border-top: 1px solid rgb(38 37 30 / .12); font-family: var(--font-mono); font-size: max(13px, 1.8cqw); }
+  .pc-dark .ln { border-top-color: rgb(233 231 223 / .12); }
+  .pc .ok { color: #2f7a3f; font-weight: 500; } .pc-dark .ok { color: #8fd18f; }
+  .pc .run { color: #2456d6; font-weight: 500; } .pc-dark .run { color: #8fb0ff; }
+  .pc .big { font: 500 7cqw/1 var(--font-display); letter-spacing: -0.03em; }
+  .pc svg.spark { width: 100%; height: 9cqw; }
+  .pc .q { justify-self: end; background: #2456d6; color: #fff; padding: 1.4cqw 2cqw; border-radius: 1.4cqw; max-width: 82%; }
+  .pc .a { background: #ecebe6; padding: 1.4cqw 2cqw; border-radius: 1.4cqw; max-width: 90%; }
+  @media (max-width: 639px) { .ly-collage .hide-sm, .ly-collage .ly-piece.pc.hide-sm { display: none; } .ly-collage .pc-a { left: 2% !important; width: 96% !important; } .ly-collage .pc-b { left: 26% !important; top: 56% !important; width: 72% !important; } }
+  @media (max-width: 639px) { .nav__actions > .nav__link { display: none; } }
+
+  /* app-frame (sections-library.md, app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  #sistemas .panel { --p-h: 300px; }
+  @media (max-width: 639px) { #sistemas .panel { --p-h: 260px; } #sistemas .wrap > .grid { display: none; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #ia .frame--split { aspect-ratio: auto; min-height: 480px; } }
+  @media (min-width: 1280px) { #ia .frame--split { aspect-ratio: auto; min-height: 620px; } }
+  @media (max-width: 639px) { .hero--triptych h1 { font-size: 34px; } }
+
+  /* the stack wall: real icons over their names, on the wrap's lines */
+  .stack-wall { list-style: none; margin: var(--s-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }
+  .stack-wall { align-content: start; }
+  .stack-wall li { display: grid; justify-items: start; align-content: start; gap: var(--s-3); }
+  .stack-wall .ic-tile { width: 72px; height: 72px; display: grid; place-items: center; }
+  .stack-wall img.ic { width: 40px; height: 40px; max-width: none; object-fit: contain; }
+  @media (max-width: 1023px) { .stack-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); } }
+  @media (max-width: 639px) { .stack-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--s-3); } .stack-wall .t-label { overflow-wrap: anywhere; } }
+  #producao .t-lead { margin-top: var(--s-7); }
+  .facts-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-5); margin-top: var(--s-9); }
+  .facts-row dt { color: var(--muted); font-size: var(--t-label); font-weight: 500; }
+  .facts-row dd { margin: var(--s-2) 0 0; font: var(--display-weight) var(--t-card)/1.3 var(--font-display); }
+  @media (max-width: 1023px) { .facts-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
 </head>
 <body>
-<h1>Nilo Aires Jr.</h1>
-<p>Engenheiro de Software · Backend · DevOps</p>
+<!-- type: software (a developer selling his engineering; site-kind software)
+     deal: hero triptych, nav nav-centre, close close-type, footer footer-statement, rhythm surface-pairs,
+     buttons arrow, mark arc, ground sage, palette stone-blueprint, type host
+     effect: silk-folds in the one [data-visual] frame (#ia)
+     moments: liquid-type on the statement section (#producao) -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Nilo Aires Jr.</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="#sistemas">Sistemas <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Backend</p>
+              <a href="#sistemas">Nota fiscal<span>NF-e e NFS-e por API</span></a>
+              <a href="#sistemas">Filas<span>Webhooks tratados com retry</span></a>
+              <a href="#sistemas">Permissões<span>RBAC por empresa e plano</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Infraestrutura</p>
+              <a href="#deploys">Deploys<span>Do commit ao cluster</span></a>
+              <a href="#sistemas">Observabilidade<span>Métricas, logs e traces</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#deploys">Deploys</a></div>
+      <div class="nav__item"><a class="nav__link" href="#ia">IA</a></div>
+      <div class="nav__item"><a class="nav__link" href="#stack">Stack</a></div>
+      <div class="nav__item"><a class="nav__link" href="#metodo">Método</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/niloaires">GitHub</a>
+      <a class="btn btn--primary" href="mailto:nilo.aires@gmail.com">Enviar um e-mail</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-<ul>
-    <li>Python · Go · Django · FastAPI</li>
-    <li>Kubernetes · Docker · PostgreSQL</li>
-</ul>
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Engenheiro backend e DevOps</h1>
+        <p class="hero__lead">APIs em Django e FastAPI, filas RabbitMQ e Kubernetes que emitem nota fiscal e cobram em produção. São Luís, MA; no GitHub desde 2017.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Trechos do trabalho: código Python que emite uma NFS-e, testes passando, pods no Kubernetes, um pipeline de deploy e filas do RabbitMQ">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece pc pc-dark pc-a" style="left: 4%; top: 4%; width: 66%">
+            <span class="lbl"><span>fiscal/services.py</span><span>Python</span></span>
+<pre><span class="k">def</span> <span class="f">emit_nfse</span>(invoice):
+  payload = build_nfse(invoice)
+  resp = focus.emit(payload)
+  <span class="k">if</span> resp.pending:
+    queue.publish(<span class="s">"fiscal.status"</span>)
+  <span class="k">return</span> resp</pre>
+          </div>
+          <div class="ly-piece pc pc-light pc-b" style="left: 50%; top: 46%; width: 46%">
+            <span class="lbl"><span>pytest</span><span class="ok">passou</span></span>
+            <span class="ln"><span>test_emission.py</span><span class="ok">31</span></span>
+            <span class="ln"><span>test_webhooks.py</span><span class="ok">24</span></span>
+            <span class="ln hide-sm"><span>test_rbac.py</span><span class="ok">18</span></span>
+            <span class="ln"><span>ruff check</span><span class="ok">0 erros</span></span>
+          </div>
+          <div class="ly-piece pc pc-light hide-sm" style="left: 4%; top: 60%; width: 42%">
+            <span class="lbl"><span>200 OK</span><span>142 ms</span></span>
+<pre>{ <span class="k">"status"</span>: <span class="s">"autorizado"</span>,
+  <span class="k">"numero"</span>: <span class="s">"1042"</span> }</pre>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc pc-dark" style="left: 4%; top: 4%; width: 62%">
+            <span class="lbl"><span>kubectl get pods -n prod</span></span>
+            <span class="ln"><span>api-7c9f4</span><span class="ok">Running</span></span>
+            <span class="ln"><span>worker-fiscal-2b81</span><span class="ok">Running</span></span>
+            <span class="ln"><span>socket-server-d40e</span><span class="ok">Running</span></span>
+            <span class="ln hide-sm"><span>scheduler-91aa</span><span class="ok">Running</span></span>
+          </div>
+          <div class="ly-piece pc pc-light" style="left: 52%; top: 36%; width: 44%">
+            <span class="lbl"><span>GitHub Actions</span><span>hml → prod</span></span>
+            <span class="ln"><span>lint</span><span class="ok">ok</span></span>
+            <span class="ln"><span>test</span><span class="ok">ok</span></span>
+            <span class="ln"><span>build</span><span class="ok">ok</span></span>
+            <span class="ln"><span>deploy</span><span class="run">rodando</span></span>
+          </div>
+          <div class="ly-piece pc pc-light" style="left: 4%; top: 58%; width: 44%">
+            <span class="lbl"><span>Grafana · latência p95</span></span>
+            <span class="big">182 ms</span>
+            <svg class="spark" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 L12 20 L24 23 L36 15 L48 18 L60 12 L72 16 L84 10 L96 14 L108 9 L120 11" fill="none" stroke="#2456d6" stroke-width="2"/></svg>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece pc pc-light" style="left: 4%; top: 4%; width: 58%">
+            <span class="lbl"><span>RabbitMQ · filas</span><span>prontas</span></span>
+            <span class="ln"><span>fiscal.status</span><span>0</span></span>
+            <span class="ln"><span>billing.webhook</span><span>3</span></span>
+            <span class="ln"><span>notify.whatsapp</span><span>1</span></span>
+          </div>
+          <div class="ly-piece pc pc-dark" style="left: 46%; top: 32%; width: 50%">
+            <span class="lbl"><span>worker/main.go</span><span>Go</span></span>
+<pre><span class="k">for</span> evt := <span class="k">range</span> client.Events {
+  <span class="f">relay</span>(evt)
+}</pre>
+          </div>
+          <div class="ly-piece pc pc-light" style="left: 4%; top: 56%; width: 52%">
+            <span class="lbl"><span>Assistente · RAG</span></span>
+            <span class="q">Locação paga ISS?</span>
+            <span class="a">Não. Locação gera NFS-e sem ISS (Súmula Vinculante 31).</span>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="mailto:nilo.aires@gmail.com">Enviar um e-mail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+    </div></div>
+  </section>
 
-<p>
-    <a href="https://github.com/niloaires">GitHub</a> |
-    <a href="https://www.linkedin.com/">LinkedIn</a>
-</p>
+  <section class="section" id="deploys" aria-labelledby="deploys-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="deploys-h">Deploys do commit ao cluster</h2>
+        <p class="span-6 start-7">Cada push passa por ruff e pytest, a imagem é buildada uma vez em homologação e promovida para produção, e o k3s faz o rollout. <a class="link" href="https://github.com/niloaires">Ver o GitHub</a></p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Uma janela de pipelines: a lista de deploys por serviço ao lado da execução aberta, com lint, testes, build e rollout" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Na fila" data-work="Rodando" data-done="No ar">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Deploys <i>/</i> <b>prod</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Buscar</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 3.5l8 4.5-8 4.5z"/></svg>Execuções<em>24</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Na fila<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>No ar</span>
+                <span class="ui-win__label">Ambientes</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>dev</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>hml</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>prod</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Serviço</span><span>Mudança</span><span>Status</span><span>Há</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">AP</span><span class="ui-win__who">api</span><span class="ui-win__sub">Status fiscal por item · 3f1a9c2</span><span class="ui-win__st" data-st>Na fila</span><span class="ui-win__age">1m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">WF</span><span class="ui-win__who">worker-fiscal</span><span class="ui-win__sub">Retry na consulta de status · 8b2d41e</span><span class="ui-win__st" data-st>Na fila</span><span class="ui-win__age">4m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">BO</span><span class="ui-win__who">backoffice-api</span><span class="ui-win__sub">Cenários fiscais globais · c7e0a53</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">12m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">WH</span><span class="ui-win__who">whatsapp-worker</span><span class="ui-win__sub">Reconexão após QR expirado · 5d9f2b8</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">40m</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">RG</span><span class="ui-win__who">rag-api</span><span class="ui-win__sub">Heartbeat da fila de geração · e41c6a0</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">1h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">SC</span><span class="ui-win__who">scheduler</span><span class="ui-win__sub">CronJob de varredura · 1a7b3fd</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">2h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SK</span><span class="ui-win__who">socket-server</span><span class="ui-win__sub">Limites de recurso no manifest · 6c3e8d1</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">3h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">FE</span><span class="ui-win__who">frontend</span><span class="ui-win__sub">Checkout da branch certa no CI · b05f7a4</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">5h</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">CB</span><span class="ui-win__who">callbacks</span><span class="ui-win__sub">Webhook de cobrança idempotente · f9d2e61</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">1d</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">OB</span><span class="ui-win__who">observabilidade</span><span class="ui-win__sub">Collector OpenTelemetry · 4a8c0be</span><span class="ui-win__st is-done" data-st>No ar</span><span class="ui-win__age">2d</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-term" data-ui="terminal-run">
+            <div class="ui-term__head">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-term__title">deploy/api</span>
+              <span class="ui-meta">GitHub Actions</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-term__branch"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3.5" r="1.5"/><circle cx="5" cy="12.5" r="1.5"/><circle cx="11" cy="5.5" r="1.5"/><path d="M5 5v6M11 7c0 2.6-6 1.8-6 4"/></svg>main</span>
+            </div>
+            <div class="ui-term__screen" data-term-screen>
+              <div class="ui-term__track" data-term-track>
+                <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">deploy/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>make promote ENV=prod</span></div>
+                <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>5 de 5 etapas</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">ruff check . &amp;&amp; ruff format --check</span><span class="ui-term__n">0 erros</span><span class="ui-term__t">2.1s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">pytest -p no:xdist</span><span class="ui-term__n">144 testes</span><span class="ui-term__t">15.3s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">lineage: hml-3f1a9c2 ⊂ main</span><span class="ui-term__n">ancestral</span><span class="ui-term__t">0.4s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">docker tag hml-3f1a9c2 prod-3f1a9c2</span><span class="ui-term__n">promovida</span><span class="ui-term__t">3.8s</span></div>
+                <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">kubectl rollout status deploy/api</span><span class="ui-term__n">3 de 3 pods</span><span class="ui-term__t">41s</span></div>
+                <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Imagem</span><span class="ui-term__val">prod-3f1a9c2</span><span class="ui-term__dim">(k3s)</span></div>
+                <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Rollout</span><span class="ui-term__val">concluído</span><span class="ui-term__dim">(0 erros)</span></div>
+                <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>No ar</b><span class="ui-term__dim">em 1m 03s</span></div>
+                <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">deploy/</span>api</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="producao" data-moment="liquid-type" aria-labelledby="producao-h">
+    <div class="wrap">
+      <h2 class="mo-lt__type" id="producao-h">Código que roda em produção</h2>
+      <p class="t-lead measure">Trabalho do modelo de dados ao manifest do Kubernetes: escrevo a regra de negócio, o teste, a migração, o pipeline e o painel que avisa quando algo quebra.</p>
+      <dl class="facts-row">
+        <div><dt>Foco</dt><dd>Backend e infraestrutura</dd></div>
+        <div><dt>Linguagens</dt><dd>Python, Go e TypeScript</dd></div>
+        <div><dt>Base</dt><dd>São Luís, MA</dd></div>
+        <div><dt>Formação</dt><dd>ADS e Administração</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section g2" id="sistemas" aria-labelledby="sistemas-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="sistemas-h">Sistemas que movem dinheiro e nota fiscal. <span class="muted">Construídos e mantidos por mim.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Emite NF-e e NFS-e por API</h3>
+            <p>Payload fiscal, consulta de status e cancelamento pela FocusNFE, com IBS e CBS da Reforma Tributária.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px" data-ui-loop>
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">NFS-e 1042 autorizada<time>agora</time></span><span class="ui-note__body">Fatura 17, itens de locação</span></span><span class="ui-btn ui-btn--sm ui-note__btn">XML</span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">NF-e 588 autorizada<time>3m</time></span><span class="ui-note__body">Venda, CFOP 5102</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Fatura 21 parcialmente emitida<time>9m</time></span><span class="ui-note__body">2 de 3 itens com nota</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6 m-nolift">
+            <h3>Trata webhooks em filas</h3>
+            <p>Cobranças e retornos fiscais entram no RabbitMQ; workers FastAPI processam cada evento com retry e idempotência.</p>
+            <div class="panel"><div class="dg" data-diagram='{"layout":"lanes","alt":"Um webhook entra no RabbitMQ e é processado em paralelo pelos workers fiscal, de cobrança e de notificação.","curve":"curve","input":{"label":"Evento","icon":"ui:webhook"},"core":{"label":"RabbitMQ","icon":"rabbitmq"},"lanes":[{"label":"Fiscal","icon":"ui:file-text","done":true},{"label":"Cobrança","icon":"ui:credit-card","done":true},{"label":"Notificação","icon":"ui:bell","done":true}]}'></div></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Separa dados por empresa</h3>
+          <p>Multi-tenant com RBAC por empresa e por plano, e auditoria com aviso ao gestor em toda ação sensível.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:40px;--ay-sm:16px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">Cargo: financeiro</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>3 de 4 ativas</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Emitir nota fiscal</span><span class="ui-tg__sub">Liberado pelo plano</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Emitir nota fiscal"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Ajustar orçamento confirmado</span><span class="ui-tg__sub">Até 7 dias, com auditoria</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Ajustar orçamento confirmado"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Cancelar fatura emitida</span><span class="ui-tg__sub">Só o gestor da empresa</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Cancelar fatura emitida"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Ver todas as filiais</span><span class="ui-tg__sub">Empresas da mesma holding</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Ver todas as filiais"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6 m-nolift">
+          <h3>Mede o que está no ar</h3>
+          <p>Métricas, logs e traces pelo OpenTelemetry em Prometheus, Loki e Tempo, com alertas no Grafana.</p>
+          <div class="panel"><div class="dg" data-diagram='{"layout":"fanin","alt":"Métricas do Prometheus, traces do OpenTelemetry, logs dos containers Docker e eventos do Kubernetes chegam ao Grafana e geram alertas.","sources":[{"label":"Prometheus","icon":"prometheus","sub":"Métricas"},{"label":"OpenTelemetry","icon":"opentelemetry","sub":"Traces"},{"label":"Docker","icon":"docker","sub":"Logs"},{"label":"Kubernetes","icon":"kubernetes","sub":"Eventos"}],"target":{"label":"Grafana","icon":"grafana"},"then":{"label":"Alertas","icon":"ui:bell-ring","meta":"2 abertos"}}'></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ia" aria-labelledby="ia-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <h2 id="ia-h">Assistentes com RAG e LLM local</h2>
+          <p class="t-lead">Um serviço de RAG em FastAPI com pgvector, geração pelo Ollama e consumo medido por empresa. O backend usa o mesmo serviço para escrever o descritivo da nota fiscal.</p>
+          <ul class="stack-3 plain-list">
+            <li>FastAPI, pgvector e Ollama</li>
+            <li>Fila de geração com heartbeat</li>
+            <li>Saldo pré-pago por tenant</li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7" data-visual data-fx="silk-folds" data-fx-seed="31" data-fx-params='{"calmX":0.5,"calmY":0.7}'>
+          <div class="stage stage--fade-br"><div class="at-rise to-edge" style="--w:400px;--ay:56px" data-ui-loop>
+            <div class="ui ui-panel ui-chat" data-ui="chat">
+              <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Assistente fiscal</div><span class="ui-chat__online">Online</span><span class="ui-spacer"></span></div>
+              <div class="ui-chat__body">
+                <div class="ui-chat__day">Hoje, 9:41</div>
+                <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">Como emito a nota de uma fatura de locação?</span></div>
+                <div class="ui-msg ui-msg--bot" data-chat-a>
+                  <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                  <span class="ui-msg__col">
+                    <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="ui-chat__answer">Abra a fatura, marque os itens e escolha <b>Emitir NFS-e</b>. Locação não tem ISS.</span>
+                    <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Manual de emissão</span></span>
+                  </span>
+                </div>
+              </div>
+              <div class="ui-chat__input"><span class="ui-chat__ph">Escreva uma pergunta</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="stack" style="--hm: 2" aria-labelledby="stack-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="stack-h">Stack de todo dia</h2>
+        <p>Python no centro, Go nos workers de mensagem e TypeScript quando o projeto pede tela.</p>
+      </div>
+      <ul class="stack-wall">
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/python.svg" alt="Python" width="40" height="40"></span><span class="t-label" aria-hidden="true">Python</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/django.svg" alt="Django" width="40" height="40"></span><span class="t-label" aria-hidden="true">Django</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/fastapi.svg" alt="FastAPI" width="40" height="40"></span><span class="t-label" aria-hidden="true">FastAPI</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/go.svg" alt="Go" width="40" height="15"></span><span class="t-label" aria-hidden="true">Go</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/postgres.svg" alt="PostgreSQL" width="39" height="40"></span><span class="t-label" aria-hidden="true">PostgreSQL</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/redis.svg" alt="Redis" width="40" height="34"></span><span class="t-label" aria-hidden="true">Redis</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/rabbitmq.svg" alt="RabbitMQ" width="40" height="40"></span><span class="t-label" aria-hidden="true">RabbitMQ</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/docker.svg" alt="Docker" width="40" height="29"></span><span class="t-label" aria-hidden="true">Docker</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/kubernetes.svg" alt="Kubernetes" width="40" height="39"></span><span class="t-label" aria-hidden="true">Kubernetes</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/traefik-proxy.svg" alt="Traefik" width="40" height="36"></span><span class="t-label" aria-hidden="true">Traefik</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/github-actions.svg" alt="GitHub Actions" width="40" height="40"></span><span class="t-label" aria-hidden="true">GitHub Actions</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/prometheus.svg" alt="Prometheus" width="40" height="40"></span><span class="t-label" aria-hidden="true">Prometheus</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/grafana.svg" alt="Grafana" width="37" height="40"></span><span class="t-label" aria-hidden="true">Grafana</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/opentelemetry.svg" alt="OpenTelemetry" width="40" height="40"></span><span class="t-label" aria-hidden="true">OpenTelemetry</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic ic-ink" src="assets/icons/ollama.svg" alt="Ollama" width="30" height="40"></span><span class="t-label" aria-hidden="true">Ollama</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/nextjs.svg" alt="Next.js" width="40" height="40"></span><span class="t-label" aria-hidden="true">Next.js</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/react.svg" alt="React" width="40" height="36"></span><span class="t-label" aria-hidden="true">React</span></li>
+          <li><span class="ic-tile"><img loading="lazy" class="ic" src="assets/icons/typescript.svg" alt="TypeScript" width="40" height="40"></span><span class="t-label" aria-hidden="true">TypeScript</span></li>
+        </ul>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="metodo" aria-labelledby="metodo-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-5">
+          <h2 id="metodo-h">Método de trabalho</h2>
+          <p>As perguntas que um time costuma fazer antes de abrir o primeiro pull request comigo.</p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Como você testa?</h3><p>TDD com pytest, sempre em série, e contagem de queries por teste para pegar N+1 antes do deploy.</p></div>
+          <div class="faq__item"><h3>Qual lint você usa?</h3><p>Ruff para check e format, no editor e no CI.</p></div>
+          <div class="faq__item"><h3>Como a mudança chega à produção?</h3><p>Pull request para homologação; a mesma imagem é promovida para produção, e um hotfix volta por back-merge automático.</p></div>
+          <div class="faq__item"><h3>E as migrações de banco?</h3><p>Uma por mudança de schema, revisada à mão, com backfill separado da migração.</p></div>
+          <div class="faq__item"><h3>Você faz frontend?</h3><p>Faço telas em Next.js e React quando a entrega pede; meu centro é o backend e a infraestrutura.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Projetos de backend e DevOps por e-mail</h2>
+        <p>Mande o contexto por e-mail: o sistema, a stack e o que precisa sair.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="mailto:nilo.aires@gmail.com">Enviar um e-mail<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>Nilo Aires Jr.</a>
+          <p class="footer__lede">Engenheiro backend e DevOps em São Luís, MA.</p>
+        </div>
+        <div class="span-3 start-7 footer__col"><h3>Trabalho</h3><ul><li><a href="#deploys">Deploys</a></li><li><a href="#sistemas">Sistemas</a></li><li><a href="#ia">IA</a></li></ul></div>
+        <div class="span-3 start-10 footer__col"><h3>Perfil</h3><ul><li><a href="#stack">Stack</a></li><li><a href="#metodo">Método</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Nilo Aires Jr.</span>
+        <div class="socials"><a href="https://github.com/niloaires" aria-label="GitHub de Nilo Aires Jr."><img loading="lazy" class="ic ic-ink" src="assets/icons/github.svg" alt="" width="20" height="20"></a></div>
+        <span>Nomes e logos de produtos são marcas de seus donos</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Ações rápidas">
+  <a class="btn btn--primary" href="mailto:nilo.aires@gmail.com">Enviar um e-mail</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
 </body>
 </html>
